@@ -1,0 +1,267 @@
+# Stock Market Prediction Configuration
+
+# Data Configuration
+data:
+  ticker: "AAPL"
+  start_date: "2018-01-01"
+  end_date: "2024-12-31"
+  lookback_window: 60  # Days to look back for sequence
+  prediction_horizon: 1  # Days to predict ahead
+  
+  # Data sources
+  sources:
+    primary: "yfinance"
+    fallback: "alpha_vantage"
+  
+  # News API (optional - requires API key)
+  news_api:
+    enabled: true
+    api_key: null  # Set via environment variable NEWS_API_KEY
+    sources: ["yahoo-finance", "reuters", "bloomberg"]
+    max_articles_per_day: 10
+
+# Feature Configuration
+features:
+  # Technical Indicators
+  technical_indicators:
+    moving_averages:
+      sma: [10, 20, 50, 200]
+      ema: [10, 20, 50]
+    rsi:
+      period: 14
+    macd:
+      fast: 12
+      slow: 26
+      signal: 9
+    bollinger_bands:
+      period: 20
+      std: 2
+    stochastic:
+      k_period: 14
+      d_period: 3
+    volume_indicators:
+      - OBV
+      - Volume_ROC
+  
+  # Sentiment Analysis
+  sentiment:
+    enabled: true
+    model: "ProsusAI/finbert"
+    aggregation: "daily_mean"
+  
+  # Engineered Features
+  engineered:
+    lag_features: [1, 2, 3, 5, 10]
+    rolling_windows: [5, 10, 20]
+    rolling_stats: ["mean", "std", "min", "max"]
+    rate_of_change: [1, 5, 10]
+    temporal: ["day_of_week", "month", "quarter"]
+
+# Preprocessing Configuration
+preprocessing:
+  # Scaling
+  scaler:
+    price_data: "MinMaxScaler"  # MinMaxScaler or StandardScaler
+    technical_indicators: "StandardScaler"
+  
+  # Train-Test-Validation Split
+  split:
+    train_ratio: 0.70
+    val_ratio: 0.15
+    test_ratio: 0.15
+  
+  # Missing Data Handling
+  missing_data:
+    method: "forward_fill"  # forward_fill, interpolate, drop
+    max_consecutive_missing: 5
+  
+  # Outlier Detection
+  outliers:
+    method: "iqr"  # iqr, zscore, isolation_forest
+    threshold: 3.0
+
+# Model Configurations
+models:
+  # LSTM Model
+  lstm:
+    enabled: true
+    architecture:
+      layers: [128, 64, 32]
+      dropout: 0.2
+      bidirectional: false
+      attention: false
+    training:
+      optimizer: "adam"
+      learning_rate: 0.001
+      batch_size: 32
+      epochs: 100
+      validation_split: 0.15
+    callbacks:
+      early_stopping:
+        patience: 15
+        monitor: "val_loss"
+        restore_best_weights: true
+      reduce_lr:
+        patience: 5
+        factor: 0.5
+        min_lr: 0.00001
+      model_checkpoint:
+        save_best_only: true
+        monitor: "val_loss"
+  
+  # GRU Model
+  gru:
+    enabled: true
+    architecture:
+      layers: [128, 64, 32]
+      dropout: 0.2
+    training:
+      optimizer: "adam"
+      learning_rate: 0.001
+      batch_size: 32
+      epochs: 100
+  
+  # ARIMA Model
+  arima:
+    enabled: true
+    auto_arima:
+      seasonal: true
+      m: 5  # Seasonal period (trading week)
+      max_p: 5
+      max_q: 5
+      max_d: 2
+      trace: true
+  
+  # XGBoost Model
+  xgboost:
+    enabled: true
+    params:
+      max_depth: 6
+      learning_rate: 0.1
+      n_estimators: 100
+      subsample: 0.8
+      colsample_bytree: 0.8
+      objective: "reg:squarederror"
+    hyperparameter_tuning:
+      enabled: false
+      n_trials: 50
+  
+  # Ensemble Model
+  ensemble:
+    enabled: true
+    method: "weighted_average"  # weighted_average, stacking
+    models: ["lstm", "gru", "xgboost"]
+    weights: null  # Auto-calculated based on validation performance
+
+# Training Configuration
+training:
+  # General Settings
+  random_seed: 42
+  verbose: 1
+  
+  # Cross-Validation
+  cross_validation:
+    enabled: false
+    n_splits: 5
+    method: "TimeSeriesSplit"
+  
+  # Hyperparameter Tuning
+  hyperparameter_tuning:
+    enabled: false
+    method: "optuna"  # optuna, grid_search
+    n_trials: 100
+    timeout: 3600  # seconds
+
+# Evaluation Configuration
+evaluation:
+  # Metrics to Calculate
+  metrics:
+    regression:
+      - RMSE
+      - MAE
+      - MAPE
+      - R2
+    classification:
+      - Directional_Accuracy
+      - Precision
+      - Recall
+      - F1_Score
+    trading:
+      - Sharpe_Ratio
+      - Max_Drawdown
+      - Cumulative_Returns
+      - Win_Rate
+  
+  # Backtesting
+  backtesting:
+    enabled: true
+    initial_capital: 10000
+    transaction_cost: 0.001  # 0.1%
+    position_sizing: "equal_weight"
+    risk_management:
+      stop_loss: 0.05  # 5%
+      take_profit: 0.10  # 10%
+
+# Visualization Configuration
+visualization:
+  # Plot Settings
+  style: "seaborn"
+  figure_size: [12, 6]
+  dpi: 100
+  
+  # Interactive Plots
+  interactive: true
+  backend: "plotly"  # plotly or matplotlib
+  
+  # Plots to Generate
+  plots:
+    - actual_vs_predicted
+    - technical_indicators
+    - sentiment_timeline
+    - feature_importance
+    - error_analysis
+    - training_history
+    - correlation_heatmap
+  
+  # Dashboard
+  dashboard:
+    enabled: true
+    auto_refresh: false
+
+# API Configuration (Optional)
+api:
+  enabled: false
+  host: "0.0.0.0"
+  port: 5000
+  debug: false
+  
+  # Prediction Settings
+  prediction:
+    cache_enabled: true
+    cache_ttl: 300  # seconds
+    confidence_threshold: 0.6
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  
+  # Log Files
+  files:
+    main: "logs/main.log"
+    data: "logs/data.log"
+    training: "logs/training.log"
+    evaluation: "logs/evaluation.log"
+  
+  # Console Output
+  console:
+    enabled: true
+    level: "INFO"
+
+# Paths
+paths:
+  data_cache: "data/cache"
+  models: "saved_models"
+  logs: "logs"
+  plots: "plots"
+  results: "results"

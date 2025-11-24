@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha - AI-Powered Stock Predictions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+
+<body>
+    <!-- Header with Back Button -->
+    <header class="header">
+        <div class="container">
+            <div class="header-left">
+                <button class="back-btn-nav hidden" id="backBtnNav">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Back</span>
+                </button>
+            </div>
+            <div class="logo" id="logoBtn" style="cursor: pointer;">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="Alpha Logo" class="logo-img">
+            </div>
+            <div class="header-right"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Search Section -->
+        <section class="search-section" id="searchSection">
+            <div class="container">
+                <div class="search-wrapper">
+                    <h2 class="search-title">Discover Stock Predictions</h2>
+                    <p class="search-subtitle">AI-powered insights for smarter investing</p>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" class="search-input"
+                            placeholder="Search stocks, crypto (e.g., AAPL, BTC, Reliance)" autocomplete="off">
+                        <button class="search-btn" id="searchBtn">
+                            <span class="search-icon">🔍</span>
+                        </button>
+                    </div>
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+
+                <!-- Popular Stocks -->
+                <div class="popular-stocks">
+                    <h3>Explore Markets</h3>
+                    <div class="stock-grid" id="popularStocks">
+                        <!-- Populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="resultsSection">
+            <div class="container">
+                <!-- Stock Header -->
+                <div class="stock-header" id="stockHeader">
+                    <!-- Populated by JavaScript -->
+                </div>
+
+                <!-- Prediction Card -->
+                <div class="prediction-card" id="predictionCard">
+                    <div class="prediction-main">
+                        <div class="prediction-current">
+                            <span class="label">Current Price</span>
+                            <span class="price" id="currentPrice" data-usd="0">₹0.00</span>
+                        </div>
+                        <div class="prediction-arrow">→</div>
+                        <div class="prediction-future">
+                            <span class="label">Predicted Price (Tomorrow)</span>
+                            <span class="price predicted" id="predictedPrice" data-usd="0">₹0.00</span>
+                            <span class="change" id="priceChange">+0.00%</span>
+                        </div>
+                    </div>
+                    <div class="confidence-bar">
+                        <span class="confidence-label">Confidence</span>
+                        <div class="confidence-track">
+                            <div class="confidence-fill" id="confidenceFill"></div>
+                        </div>
+                        <span class="confidence-value" id="confidenceValue">0%</span>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Price Chart -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">Price History & Prediction</h3>
+                        <canvas id="priceChart"></canvas>
+                    </div>
+
+                    <!-- Technical Indicators -->
+                    <div class="chart-card">
+                        <h3 class="chart-title">Technical Indicators</h3>
+                        <div class="indicators-grid" id="indicatorsGrid">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="stats-grid" id="statsGrid">
+                    <!-- Populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay hidden" id="loadingOverlay">
+            <div class="spinner"></div>
+            <p>Analyzing data...</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>⚠️ Disclaimer: This is for educational purposes only. Not financial advice.</p>
+            <p>© 2024 Alpha | Powered by Machine Learning</p>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+
+</html>

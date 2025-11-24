@@ -1,0 +1,38 @@
+# Minimal Requirements - Core Functionality Only
+# Install these first, then add optional packages as needed
+
+# Essential
+numpy
+pandas
+scikit-learn
+
+# Deep Learning
+tensorflow
+keras
+
+# Data Fetching
+yfinance
+requests
+beautifulsoup4
+lxml
+
+# Technical Analysis
+pandas-ta
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Time Series
+statsmodels
+pmdarima
+
+# Utilities
+pyyaml
+python-dotenv
+tqdm
+joblib
+
+# Testing
+pytest
